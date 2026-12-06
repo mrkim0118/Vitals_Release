@@ -133,27 +133,6 @@ winget install namazso.PawnIO
 - `Open file location`과 `End process`는 관리자 권한 없이는 시스템 프로세스나 다른 사용자의 프로세스에 쓸 수 없습니다.
 - 설치 파일은 자체 서명 인증서로 서명되어 있어서, 처음 실행할 때 Windows SmartScreen 경고가 뜹니다.
 
-## 소스에서 빌드
-
-.NET 8 SDK와 Visual Studio 2022(C++ 데스크톱 개발 워크로드)가 필요합니다. 앱을 빌드하면 네이티브 DLL도 먼저 빌드됩니다.
-
-### Build
-
-```powershell
-dotnet build .\src\Vitals.App\Vitals.App.csproj -c Release
-.\src\Vitals.App\bin\Release\net8.0-windows\Vitals.exe
-```
-
-`Vitals.sln`이 아니라 앱 프로젝트를 빌드하세요. `dotnet` CLI로는 C++ 프로젝트를 직접 빌드할 수 없습니다.
-
-### Release
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\Build-Installer.ps1
-```
-
-이 스크립트는 앱을 `artifacts\publish`에 게시하고(.NET 런타임 미포함, PDB 제외) `Vitals.exe`에 서명한 뒤, [Inno Setup 6](https://jrsoftware.org/isinfo.php)로 `artifacts\installer\Vitals-Setup-<버전>.exe`를 만듭니다. 버전은 `Vitals.App.csproj`의 `<Version>`을 씁니다. 서명 인증서는 `installer\sign.ps1`에 고정돼 있고, 앱의 업데이트 확인은 같은 인증서로 서명된 설치 파일만 실행합니다.
-
 ## 프로젝트 구조
 
 | 경로 | 내용 |

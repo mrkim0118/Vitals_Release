@@ -133,27 +133,6 @@ When something is missing, the CPU card says which: `N/A (needs PawnIO driver)` 
 - `Open file location` and `End process` can't reach system processes or other users' processes without administrator rights.
 - The installer is signed with a self-signed certificate, so Windows SmartScreen still warns on first run.
 
-## Build from Source
-
-Needs the .NET 8 SDK and Visual Studio 2022 with the C++ desktop workload. The app build compiles the native DLL first.
-
-### Build
-
-```powershell
-dotnet build .\src\Vitals.App\Vitals.App.csproj -c Release
-.\src\Vitals.App\bin\Release\net8.0-windows\Vitals.exe
-```
-
-Build the app project, not `Vitals.sln`: the `dotnet` CLI cannot build the C++ project directly.
-
-### Release
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\Build-Installer.ps1
-```
-
-The script publishes the app (framework-dependent, without PDB files) to `artifacts\publish`, signs `Vitals.exe`, and builds `artifacts\installer\Vitals-Setup-<version>.exe` with [Inno Setup 6](https://jrsoftware.org/isinfo.php). The version comes from `<Version>` in `Vitals.App.csproj`. The certificate is pinned in `installer\sign.ps1`: the in-app update check only runs setups signed by the same certificate.
-
 ## Project Layout
 
 | Path | Contents |
